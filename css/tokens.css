@@ -1,0 +1,84 @@
+/* =========================================================
+   TOKENS — "Sillón de barrio" (barbería)
+   Todo lo visual que cambia entre clientes vive acá.
+   Para cambiar de identidad, tocá primero los 4 colores
+   marcados con ★ y después las fuentes.
+   ========================================================= */
+
+:root {
+  /* ---------- Colores ---------- */
+  --c-fondo: #14120f;          /* ★ fondo general (negro tibio) */
+  --c-superficie: #211e1a;     /*   bloques y paneles */
+  --c-superficie-2: #2b2722;   /*   hover de superficies */
+  --c-texto: #ede6da;          /* ★ texto principal (hueso) */
+  --c-texto-suave: #8c8378;    /*   texto secundario (AA sobre fondo) */
+  --c-acento: #c2643a;         /* ★ cobre: CTAs y detalles */
+  --c-acento-hover: #d4754a;   /*   acento un poco más claro */
+  --c-acento-texto: #c2643a;   /*   acento usado como TEXTO (tiene que pasar AA sobre el fondo) */
+  --c-sobre-acento: #14120f;   /* ★ texto encima del acento */
+  --c-superficie-alt: #211e1a; /*   fondo de la sección "Dónde y cuándo" */
+  --c-linea: #3a342d;          /*   bordes y separadores */
+  --c-ok: #8fb07a;             /*   estados correctos */
+  --c-error: #e0806a;          /*   errores de formulario */
+
+  /* ---------- Tipografía ---------- */
+  /* Si cambiás las fuentes, cambiá también el <link> de Google Fonts en index.html */
+  --f-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --f-texto: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Escala fluida: mínimo en 360 px, máximo en 1440 px */
+  --t-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+  --t-sm: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --t-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-md: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --t-lg: clamp(1.5rem, 1.3rem + 0.9vw, 2.125rem);
+  --t-xl: clamp(2.25rem, 1.8rem + 2.2vw, 3.75rem);
+  --t-2xl: clamp(2.75rem, 1.9rem + 4.2vw, 6rem);
+  --t-hero: clamp(3.25rem, 2rem + 6.4vw, 8.25rem);
+
+  --peso-display: 800;
+  --tracking-display: -0.01em;
+  --caja-display: uppercase;   /* barbería: títulos en mayúscula */
+  --em-estilo: normal;         /* palabras resaltadas con *asteriscos* en el título */
+  --interlinea-display: 0.98; /* con menos, las tildes en mayúscula (Á, Ó) chocan con la línea de arriba */
+
+  /* ---------- Espaciado ---------- */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4rem;
+  --e-seccion: clamp(4.5rem, 3rem + 7vw, 9rem);
+  --ancho-max: 78rem;
+  --margen-lateral: clamp(1.25rem, 0.8rem + 2.5vw, 3rem);
+
+  /* ---------- Formas ---------- */
+  --r-chico: 2px;
+  --r-medio: 3px;
+  --r-grande: 4px;
+  --r-pastilla: 999px;
+  --r-boton: 3px;
+  --r-hero: 4px;               /* forma de la foto principal */
+  --borde: 1px solid var(--c-linea);
+
+  /* ---------- Sombras (casi nada: la profundidad sale del contraste) ---------- */
+  --sombra-panel: 0 24px 60px -30px rgb(0 0 0 / 0.7);
+
+  /* ---------- Movimiento ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);        /* salida suave */
+  --ease-entrada: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-rapida: 200ms;
+  --d-media: 300ms;
+  --d-lenta: 400ms;
+
+  /* ---------- Capas ---------- */
+  --z-header: 50;
+  --z-flotante: 60;
+  --z-menu: 70;
+  --z-modal: 100;
+
+  color-scheme: dark;
+}

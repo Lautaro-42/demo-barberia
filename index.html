@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <!-- =====================================================
+       SEO y vista previa al compartir (WhatsApp, Instagram)
+       ⚠ Estos datos NO salen de config.js: WhatsApp y Google
+       leen el HTML sin ejecutar JavaScript. Editalos a mano
+       para cada cliente (ver README, paso 4).
+       ===================================================== -->
+  <title>Barbería Don Ramón · Cortes y barba en Mar del Plata</title>
+  <meta name="description" content="Barbería de barrio en La Perla, Mar del Plata. Corte, fade, barba con toalla caliente. Sacá turno online y te confirmamos por WhatsApp." />
+  <meta name="theme-color" content="#14120f" />
+  <link rel="canonical" href="https://barberia-don-ramon.vercel.app/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Barbería Don Ramón" />
+  <meta property="og:title" content="Barbería Don Ramón · Sacá tu turno" />
+  <meta property="og:description" content="Corte, fade y barba en La Perla. Elegís día y hora, y te confirmamos por WhatsApp." />
+  <meta property="og:url" content="https://barberia-don-ramon.vercel.app/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&h=630&fit=crop&auto=format&q=70" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- =====================================================
+       Tipografías (Google Fonts). Máximo 2 familias.
+       Si cambiás las fuentes acá, actualizá --f-display y
+       --f-texto en css/tokens.css.
+       ===================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Big+Shoulders+Display:wght@700;800&display=swap" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+
+  <!-- Prepara las animaciones de entrada solo si el usuario no pidió menos movimiento.
+       Si GSAP no llega a cargar en 2,5 s, se muestra todo igual. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        d.classList.add("anim");
+        setTimeout(function () { if (!window.__animListo) d.classList.remove("anim"); }, 2500);
+      }
+    })();
+  </script>
+
+  <!-- Animaciones (GSAP + ScrollTrigger). "defer" = no bloquean la carga -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <!-- ========== Íconos SVG (se usan con <use href="#i-nombre">) ========== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-flecha-izq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+      <symbol id="i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+      <symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 9h16"/><path d="M4 15h16"/></symbol>
+      <symbol id="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-persona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4M12 8h.01"/></symbol>
+      <symbol id="i-estrella" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></symbol>
+      <symbol id="i-arrastrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5"/><path d="m15 7 5 5-5 5"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41Z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="header" data-header>
+    <div class="header__barra contenedor">
+      <a class="header__marca" href="#inicio" data-marca aria-label="Ir al inicio"></a>
+
+      <nav class="header__nav" aria-label="Principal">
+        <ul role="list" class="header__links">
+          <li><a href="#servicios">Precios</a></li>
+          <li><a href="#equipo" data-si-hay="equipo">Equipo</a></li>
+          <li><a href="#trabajos">Trabajos</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#donde">Dónde estamos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__acciones">
+        <button class="btn btn--primario btn--chico" type="button" data-reservar>
+          Reservar
+        </button>
+        <button class="header__menu-btn" type="button" aria-expanded="false" aria-controls="menu-mobile" data-menu-btn>
+          <span class="visualmente-oculto" data-menu-texto>Abrir menú</span>
+          <svg class="icono" aria-hidden="true"><use href="#i-menu" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú mobile (pantalla completa) -->
+  <div class="menu-mobile" id="menu-mobile" data-menu hidden>
+    <nav aria-label="Menú mobile">
+      <ul role="list" class="menu-mobile__links">
+        <li><a href="#servicios" data-cierra-menu>Precios</a></li>
+        <li><a href="#equipo" data-cierra-menu data-si-hay="equipo">Equipo</a></li>
+        <li><a href="#trabajos" data-cierra-menu>Trabajos</a></li>
+        <li><a href="#resenas" data-cierra-menu>Reseñas</a></li>
+        <li><a href="#donde" data-cierra-menu>Dónde estamos</a></li>
+      </ul>
+    </nav>
+    <div class="menu-mobile__pie">
+      <p class="texto-suave" data-txt="negocio.direccion"></p>
+      <a class="btn btn--linea" data-wa-link target="_blank" rel="noopener">
+        <svg class="icono" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+        Escribinos
+      </a>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__grilla contenedor">
+        <div class="hero__texto">
+          <p class="kicker" data-hero data-txt="hero.kicker"></p>
+          <h1 class="hero__titulo" id="hero-titulo" data-hero-titulo></h1>
+          <p class="hero__sub" data-hero data-txt="hero.subtitulo"></p>
+
+          <div class="hero__acciones" data-hero>
+            <button class="btn btn--primario" type="button" data-reservar>
+              Reservar turno
+              <svg class="icono" aria-hidden="true"><use href="#i-flecha" /></svg>
+            </button>
+            <a class="btn btn--texto" href="#servicios">Ver precios</a>
+          </div>
+
+          <p class="estado" data-hero data-estado aria-live="polite"></p>
+        </div>
+
+        <figure class="hero__media media" data-hero-media>
+          <img data-hero-img width="900" height="1125" fetchpriority="high" decoding="async" alt="" />
+        </figure>
+      </div>
+
+      <ul role="list" class="hero__cifras contenedor" data-cifras></ul>
+    </section>
+
+    <!-- ===================== SERVICIOS ===================== -->
+    <section class="seccion servicios" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="contenedor">
+        <header class="encabezado" data-reveal>
+          <p class="kicker">Lista de precios</p>
+          <h2 id="servicios-titulo" data-txt="textos.serviciosTitulo"></h2>
+          <p class="encabezado__bajada texto-suave" data-txt="textos.serviciosBajada"></p>
+        </header>
+
+        <div class="chips" role="group" aria-label="Filtrar por categoría" data-filtros></div>
+        <div class="servicios__grupos" data-servicios></div>
+      </div>
+    </section>
+
+    <!-- ===================== EQUIPO ===================== -->
+    <section class="seccion equipo" id="equipo" aria-labelledby="equipo-titulo" data-seccion-equipo>
+      <div class="contenedor">
+        <header class="encabezado encabezado--fila" data-reveal>
+          <div>
+            <p class="kicker">El equipo</p>
+            <h2 id="equipo-titulo" data-txt="textos.equipoTitulo"></h2>
+          </div>
+          <p class="encabezado__bajada texto-suave" data-txt="textos.equipoBajada"></p>
+        </header>
+        <ul role="list" class="equipo__lista" data-equipo></ul>
+      </div>
+    </section>
+
+    <!-- ===================== GALERÍA ===================== -->
+    <section class="seccion galeria" id="trabajos" aria-labelledby="galeria-titulo">
+      <div class="contenedor">
+        <header class="encabezado" data-reveal>
+          <p class="kicker">Trabajos</p>
+          <h2 id="galeria-titulo" data-txt="textos.galeriaTitulo"></h2>
+          <p class="encabezado__bajada texto-suave" data-txt="textos.galeriaBajada"></p>
+        </header>
+        <div data-galeria></div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEÑAS ===================== -->
+    <section class="seccion resenas" id="resenas" aria-labelledby="resenas-titulo">
+      <div class="contenedor">
+        <header class="encabezado encabezado--fila" data-reveal>
+          <div>
+            <p class="kicker">Reseñas</p>
+            <h2 id="resenas-titulo" data-txt="textos.resenasTitulo"></h2>
+          </div>
+          <div class="resenas__controles">
+            <button class="btn-icono" type="button" data-resena-prev aria-label="Reseña anterior">
+              <svg class="icono" aria-hidden="true"><use href="#i-flecha-izq" /></svg>
+            </button>
+            <button class="btn-icono" type="button" data-resena-next aria-label="Reseña siguiente">
+              <svg class="icono" aria-hidden="true"><use href="#i-flecha" /></svg>
+            </button>
+          </div>
+        </header>
+        <ul role="list" class="resenas__pista" data-resenas tabindex="0" aria-label="Reseñas de clientes"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== DÓNDE Y CUÁNDO ===================== -->
+    <section class="seccion donde" id="donde" aria-labelledby="donde-titulo">
+      <div class="donde__grilla contenedor">
+        <div class="donde__info" data-reveal>
+          <p class="kicker">Dónde y cuándo</p>
+          <h2 id="donde-titulo" data-txt="textos.dondeTitulo"></h2>
+
+          <address class="donde__direccion">
+            <svg class="icono" aria-hidden="true"><use href="#i-pin" /></svg>
+            <span>
+              <span data-txt="negocio.direccion"></span><br />
+              <span class="texto-suave" data-txt="negocio.zona"></span>
+            </span>
+          </address>
+
+          <div class="donde__botones">
+            <a class="btn btn--linea" data-maps-link target="_blank" rel="noopener">
+              Cómo llegar
+              <svg class="icono" aria-hidden="true"><use href="#i-diagonal" /></svg>
+            </a>
+            <a class="btn btn--texto" data-wa-link target="_blank" rel="noopener">
+              <svg class="icono" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+              Consultar por WhatsApp
+            </a>
+          </div>
+
+          <h3 class="donde__subtitulo">Horarios</h3>
+          <ul role="list" class="horarios" data-horarios></ul>
+          <p class="donde__nota texto-suave" data-txt="textos.horariosNota"></p>
+        </div>
+
+        <div class="mapa media" data-reveal>
+          <button class="mapa__activar" type="button" data-mapa-btn>
+            <svg class="icono" aria-hidden="true"><use href="#i-pin" /></svg>
+            <span>Ver el mapa</span>
+            <small class="texto-suave">Se carga al tocar, para que la página vuele.</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CIERRE ===================== -->
+    <section class="cierre" aria-labelledby="cierre-titulo">
+      <div class="contenedor cierre__interior" data-reveal>
+        <h2 id="cierre-titulo" class="cierre__titulo" data-txt="textos.cierreTitulo"></h2>
+        <button class="btn btn--primario btn--grande" type="button" data-reservar>
+          Elegir día y hora
+          <svg class="icono" aria-hidden="true"><use href="#i-flecha" /></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="contenedor footer__grilla">
+      <div class="footer__marca">
+        <p class="footer__nombre display" data-txt="negocio.nombre"></p>
+        <p class="texto-suave" data-txt="negocio.eslogan"></p>
+      </div>
+      <div>
+        <h2 class="footer__titulo">Visitanos</h2>
+        <p data-txt="negocio.direccion"></p>
+        <p class="texto-suave" data-txt="negocio.zona"></p>
+      </div>
+      <div>
+        <h2 class="footer__titulo">Seguinos</h2>
+        <ul role="list" class="footer__redes" data-redes></ul>
+      </div>
+    </div>
+    <div class="contenedor footer__legal">
+      <p>© <span data-anio></span> <span data-txt="negocio.nombre"></span>. Precios sujetos a cambios.</p>
+      <p data-credito></p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="flotante" data-wa-link data-flotante target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg class="icono" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+    <span class="flotante__texto">Escribinos</span>
+  </a>
+
+  <!-- ===================== RESERVA (modal en pasos) ===================== -->
+  <dialog class="reserva" id="reserva" aria-labelledby="reserva-titulo" data-reserva>
+    <div class="reserva__panel">
+      <header class="reserva__cabecera">
+        <div>
+          <p class="kicker">Pedí tu turno</p>
+          <h2 class="reserva__titulo" id="reserva-titulo" data-reserva-titulo></h2>
+        </div>
+        <button class="btn-icono" type="button" data-reserva-cerrar aria-label="Cerrar reserva">
+          <svg class="icono" aria-hidden="true"><use href="#i-cerrar" /></svg>
+        </button>
+      </header>
+
+      <div class="progreso" data-progreso>
+        <div class="progreso__barra"><span class="progreso__relleno" data-progreso-relleno></span></div>
+        <ol role="list" class="progreso__pasos" data-progreso-pasos></ol>
+      </div>
+
+      <div class="reserva__cuerpo" data-reserva-cuerpo tabindex="-1"></div>
+
+      <footer class="reserva__pie">
+        <button class="btn btn--texto" type="button" data-reserva-atras>
+          <svg class="icono" aria-hidden="true"><use href="#i-flecha-izq" /></svg>
+          Atrás
+        </button>
+        <button class="btn btn--primario" type="button" data-reserva-seguir>Continuar</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Visor de fotos (galería en modo grilla) -->
+  <dialog class="visor" id="visor" aria-label="Foto ampliada" data-visor>
+    <button class="btn-icono visor__cerrar" type="button" data-visor-cerrar aria-label="Cerrar foto">
+      <svg class="icono" aria-hidden="true"><use href="#i-cerrar" /></svg>
+    </button>
+    <figure class="visor__figura">
+      <img data-visor-img alt="" />
+      <figcaption class="visor__pie" data-visor-pie></figcaption>
+    </figure>
+  </dialog>
+</body>
+</html>
