@@ -48,7 +48,7 @@ export const config = {
     subtitulo:
       "Tijera, máquina y navaja con toalla caliente. Sacás turno en un minuto y te confirmamos por WhatsApp.",
     imagen: unsplash("photo-1503951914875-452162b0f3f1", 1100),
-    imagenAlt: "Sillones de barbería antiguos frente al espejo del local",
+    imagenAlt: "Barbero afeitando a navaja la barba de un cliente",
   },
 
   /* ---------- Cifras animadas (dejá [] para ocultarlas) ---------- */
@@ -133,13 +133,13 @@ export const config = {
   equipo: [
     { id: "ramon", nombre: "Ramón", rol: "Dueño · desde 2008", especialidad: "Clásicos y afeitado a navaja",
       dias: [2, 3, 4, 5, 6], foto: unsplash("photo-1507003211169-0a1dd7228f2d", 700, 875),
-      alt: "Retrato de Ramón, barbero de pelo canoso" },
+      alt: "Retrato de Ramón sonriendo, con remera blanca" },
     { id: "nico", nombre: "Nico", rol: "Barbero", especialidad: "Fades y diseños",
       dias: [2, 3, 4, 5], foto: unsplash("photo-1500648767791-00dcc994a43e", 700, 875),
-      alt: "Retrato de Nico, barbero joven sonriendo" },
+      alt: "Retrato de Nico con suéter gris" },
     { id: "facu", nombre: "Facu", rol: "Barbero", especialidad: "Barbas largas y perfilado",
       dias: [4, 5, 6], foto: unsplash("photo-1506794778202-cad84cf45f1d", 700, 875),
-      alt: "Retrato de Facu, barbero con barba" },
+      alt: "Retrato de Facu, barbero con barba y suéter oscuro" },
   ],
 
   /* ---------- Galería ----------
@@ -148,11 +148,11 @@ export const config = {
   galeria: {
     modo: "grilla",
     items: [
-      { foto: unsplash("photo-1585747860715-2ba37e788b70", 900), alt: "Barbero repasando un corte con máquina", texto: "Mid fade con raya" },
-      { foto: unsplash("photo-1622286342621-4bd786c2447c", 700), alt: "Detalle de un degradé recién terminado", texto: "Degradé a cero" },
-      { foto: unsplash("photo-1599351431202-1e0f0137899a", 700), alt: "Cliente con corte texturizado de perfil", texto: "Texturizado" },
-      { foto: unsplash("photo-1621605815971-fbc98d665033", 900), alt: "Barbero perfilando una barba con navaja", texto: "Perfilado a navaja" },
-      { foto: unsplash("photo-1605497788044-5a32c7078486", 700), alt: "Herramientas de barbería sobre la mesada", texto: "El banco de trabajo" },
+      { foto: unsplash("photo-1585747860715-2ba37e788b70", 900), alt: "Interior de la barbería con sillón, espejos y pared de ladrillo", texto: "El local" },
+      { foto: unsplash("photo-1622286342621-4bd786c2447c", 700), alt: "Barbero cortando con tijera el pelo con rulos de un cliente", texto: "Texturizado con tijera" },
+      { foto: unsplash("photo-1599351431202-1e0f0137899a", 700), alt: "Barbero marcando un fade con diseño de líneas", texto: "Fade con diseño" },
+      { foto: unsplash("photo-1621605815971-fbc98d665033", 900), alt: "Máquina, tijera y productos sobre la mesada", texto: "El banco de trabajo" },
+      { foto: unsplash("photo-1605497788044-5a32c7078486", 700), alt: "Barbero secando con secador el pelo de un cliente", texto: "Terminado con secador" },
     ],
     // Ejemplo para modo "antesDespues":
     // items: [
